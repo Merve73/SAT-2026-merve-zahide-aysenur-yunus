@@ -40,6 +40,8 @@ if not exist "C:\TamirBul" mkdir "C:\TamirBul"
 >> "C:\TamirBul\php.ini" echo post_max_size=8M
 rem expose_php=0: sunucu PHP surumunu tarayiciya soylemez (saldirgan surume gore acik arayamasin).
 >> "C:\TamirBul\php.ini" echo expose_php=0
+rem date.timezone: saatler Turkiye saatine gore yazilsin (yoksa 3 saat geri kalir).
+>> "C:\TamirBul\php.ini" echo date.timezone=Europe/Istanbul
 rem Hatalar C:\TamirBul\hatalar.log dosyasina yazilir. Sorun olursa oraya bakin.
 rem araclar\kapi.php: kapi bekcisi. .sql, .git, .txt ve parca dosyalar disaridan acilmaz.
 "%PHP%" -c "C:\TamirBul\php.ini" -S localhost:8000 araclar\kapi.php
