@@ -161,7 +161,7 @@ include "../ortak/baslik.php";
         <!-- Başlık. -->
         <h1>Hizmetler</h1>
         <!-- Açıklama. -->
-        <p class="giris-metni">Buradaki hizmetler sitedeki hizmetler sayfasında görünür. "Sitede görünsün" kapalıysa gizlenir.</p>
+        <p class="giris-metni">Buradaki hizmetler sitedeki hizmetler sayfasında görünür. "Sitede görünsün" kapalıysa gizlenir. "Hangi cihazlar için?" kutusunu işaretleyin. Talep formunda hizmet, seçilen cihaz türünün altında çıkar. Hiç işaretlemezseniz o kategorideki bütün cihazlarda görünür.</p>
         <!-- Hata ve başarı kutuları. -->
         <?php include "../ortak/mesajlar.php"; ?>
         <!-- Tablo kutusu. -->

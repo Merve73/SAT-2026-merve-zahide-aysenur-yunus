@@ -23,12 +23,24 @@ include "../ortak/hazirla.php";
 // Sadece yönetici.
 sadece_rol("admin");
 
+// HARİTA: Varsayılan yönetici şifresi uyarısı
+// Giriş yapan yöneticinin şifre özetini okuruz.
+$yonetici_kaydi = tek_satir("SELECT sifre FROM kullanicilar WHERE id = " . (int) $_SESSION["kullanici_id"]);
+// Şifre hâlâ örnek şifre (123456) mi? Öyleyse site yayına çıkınca herkes yönetici olarak girebilir.
+$sifre_varsayilan_mi = false;
+// Kayıt bulunduysa:
+if ($yonetici_kaydi) {
+    // password_verify: "123456" bu özetle uyuşuyor mu bakar. Şifrenin kendisi hiçbir yerde görünmez.
+    $sifre_varsayilan_mi = password_verify("123456", $yonetici_kaydi["sifre"]);
+}
+
 // HARİTA: Yönetim paneli sayaçları
 // Sayaç kutuları. Her sayaç: ikon, yazı, sayı, tıklayınca açılacak sayfa ve renk sınıfı.
 // Renk: highlight turuncu (dikkat), success yeşil (bitti), boş mavi (bilgi).
 $sayaclar = array(
     array("ikon" => "kisiler", "yazi" => "Onay Bekleyen Usta", "sayi" => sayi_getir("SELECT COUNT(*) FROM kullanicilar WHERE rol = 'tamirci' AND onayli = 0"), "adres" => "kullanicilar.php", "renk" => "highlight"),
     array("ikon" => "zarf", "yazi" => "Okunmamış Mesaj", "sayi" => sayi_getir("SELECT COUNT(*) FROM mesajlar WHERE okundu = 0"), "adres" => "mesajlar.php", "renk" => "highlight"),
+    array("ikon" => "mesaj", "yazi" => "Özel Mesaj", "sayi" => sayi_getir("SELECT COUNT(*) FROM sohbet_mesajlari"), "adres" => "ozel-mesajlar.php", "renk" => ""),
     array("ikon" => "saat", "yazi" => "Teklif Bekleyen Talep", "sayi" => sayi_getir("SELECT COUNT(*) FROM talepler WHERE durum = 'beklemede'"), "adres" => "talepler.php", "renk" => "highlight"),
     array("ikon" => "anahtar", "yazi" => "Devam Eden İş", "sayi" => sayi_getir("SELECT COUNT(*) FROM talepler WHERE durum IN ('tamirci_atandi', 'randevu_kuruldu', 'tamirde')"), "adres" => "talepler.php", "renk" => ""),
     array("ikon" => "onay", "yazi" => "Tamamlanan İş", "sayi" => sayi_getir("SELECT COUNT(*) FROM talepler WHERE durum = 'tamamlandi'"), "adres" => "talepler.php", "renk" => "success"),
@@ -69,7 +81,8 @@ $icerik_sayfalari = array(
     array("ad" => "Cihaz türleri", "adres" => "cihaz-turleri.php", "sayi" => sayi_getir("SELECT COUNT(*) FROM cihaz_turleri")),
     array("ad" => "Hizmetler", "adres" => "hizmetler.php", "sayi" => sayi_getir("SELECT COUNT(*) FROM hizmetler")),
     array("ad" => "İl / İlçe", "adres" => "konumlar.php", "sayi" => sayi_getir("SELECT COUNT(*) FROM iller")),
-    array("ad" => "Sayfa yazıları", "adres" => "sayfa-icerik.php", "sayi" => sayi_getir("SELECT COUNT(*) FROM sayfa_icerikleri"))
+    array("ad" => "Sayfa yazıları", "adres" => "sayfa-icerik.php", "sayi" => sayi_getir("SELECT COUNT(*) FROM sayfa_icerikleri")),
+    array("ad" => "Kod Bulma", "adres" => "kod-haritasi.php", "sayi" => "Bul")
 );
 
 // Üst menü.
@@ -97,6 +110,11 @@ include "../ortak/baslik.php";
                 <a class="btn btn-sm btn-primary" href="ayarlar.php">Yazıları ve stilleri düzenle</a>
             </div>
         </div>
+        <!-- Yönetici şifresi hâlâ 123456 ise kırmızı uyarı. Şifre değişince kendiliğinden kaybolur. -->
+        <?php if ($sifre_varsayilan_mi) { ?>
+            <!-- Uyarı kutusu ve şifre değiştirme linki. -->
+            <p class="uyari kayit-uyarisi"><?php echo ikon("kilit"); ?> Yönetici şifreniz hâlâ örnek şifre (123456). Site yayına çıkmadan önce mutlaka değiştirin: <a href="sifre.php">Şifreyi değiştir</a></p>
+        <?php } ?>
 
         <!-- Sayaç kutuları. -->
         <div class="stats-cards-grid panel-sayaclar">
