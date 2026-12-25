@@ -1,6 +1,16 @@
 # SAT-2026-merve-zahide-aysenur-yunus
-proje genel readme kısmının yapılması lazım
+
 # 🔧 TAMİRBUL
+<img width="1811" height="956" alt="Ekran görüntüsü 2026-12-24 011210" src="https://github.com/user-attachments/assets/46e08c26-e0f0-4191-962a-d63b80535e6c" />
+<img width="1886" height="857" alt="image" src="https://github.com/user-attachments/assets/b096ab0f-b5a8-4095-adc9-bb5fed4488fd" />
+<img width="1766" height="887" alt="image" src="https://github.com/user-attachments/assets/80faa890-dd54-49b9-b221-1d7815df0d7e" />
+<img width="1807" height="902" alt="image" src="https://github.com/user-attachments/assets/322a91a2-42b4-4b48-af96-304a3eb904b9" />
+<img width="1571" height="893" alt="image" src="https://github.com/user-attachments/assets/e574a895-ad24-4b66-98dd-e039dfdaeb8b" />
+<img width="1195" height="895" alt="Ekran görüntüsü 2026-12-24 031415" src="https://github.com/user-attachments/assets/495e226c-903a-4849-8e3e-bb82ccc9234e" />
+<img width="1706" height="870" alt="Ekran görüntüsü 2026-12-24 031459" src="https://github.com/user-attachments/assets/0358270a-0638-46d0-9e71-789b3fa5e555" />
+<img width="1840" height="797" alt="Ekran görüntüsü 2026-12-24 030457" src="https://github.com/user-attachments/assets/28a23f33-ee69-48c2-a1e5-acc85873aa97" />
+<img width="1187" height="1035" alt="Ekran görüntüsü 2026-12-24 030927" src="https://github.com/user-attachments/assets/6b1e6f6c-612f-4155-ba4a-6d687ff07531" />
+
 
 ### Güvenli Hizmet Eşleştirme ve Teknik Servis Yönetim Platformu
 
