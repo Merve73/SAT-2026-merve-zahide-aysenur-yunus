@@ -38,7 +38,7 @@ Projenin geliştirilmesinde yalnızca işlevsellik değil; veri güvenliği, eri
 | Kaynak kod deposu       | GitHub                       |
 
 **Proje deposu:**
-[https://github.com/Merve73/SAT-2026-merve-zahide-aysenur-yunus/tree/main/TamirBul_BITMIS](https://github.com/Merve73/SAT-2026-merve-zahide-aysenur-yunus/tree/main/TamirBul_BITMIS)
+[https://github.com/Merve73/SAT-2026-merve-zahide-aysenur-yunus](https://github.com/Merve73/SAT-2026-merve-zahide-aysenur-yunus)
 
 ---
 
